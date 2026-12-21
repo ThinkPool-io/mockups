@@ -92,12 +92,14 @@ input,select{font-family:inherit}
 .bcard-title{font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bcard-sub{display:flex;align-items:baseline;gap:6px;font-family:var(--mono);font-size:11px;color:var(--faint)}
 .bcard-sub .meta{width:1px;height:10px;background:var(--line-s);display:inline-block}
-.providers-btn{display:inline-flex;height:36px;flex:none;align-items:center;gap:6px;padding:0 10px 0 10px;border:1px solid var(--line-s);border-radius:8px;background:var(--float);color:var(--ink);font-size:12px;font-weight:500;cursor:pointer}
-.providers-ico{display:inline-flex;align-items:center}
-.providers-count{padding:1px 6px;border-radius:5px;background:hsl(217 85% 62% / .15);font-family:var(--mono);font-size:10px;color:var(--pool-hi)}
-.providers-chev{display:inline-flex;align-items:center;color:var(--faint)}
-.providers-chev svg{display:block;transition:transform .15s}
-.providers-btn[aria-expanded="true"] .providers-chev svg{transform:rotate(180deg)}
+.providers-btn{display:inline-flex;height:36px;flex:none;align-items:center;gap:6px;padding:0 4px 0 10px;border:1px solid var(--line-s);border-radius:8px;background:transparent;color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.providers-btn:hover{border-color:hsl(217 85% 62% / .55);background:var(--float);color:var(--ink)}
+.providers-btn[aria-expanded="true"]{background:var(--float);color:var(--ink)}
+.providers-ico{display:inline-flex;flex:none;align-items:center}
+.providers-count{padding:0 6px;border-radius:5px;background:hsl(217 85% 62% / .15);font-family:var(--mono);font-size:10px;line-height:1.5;color:var(--pool-hi)}
+.providers-chev{display:inline-flex;width:32px;align-items:center;justify-content:center;color:var(--faint)}
+.providers-chev svg{display:block;transition:transform .16s cubic-bezier(.16,1,.3,1)}
+.providers-btn[aria-expanded="true"] .providers-chev svg{transform:rotate(90deg)}
 
 .bcard-body{border-top:1px solid var(--line);border-radius:0 0 9px 9px;background:var(--k-bg);padding:12px 16px}
 .bctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -193,6 +195,9 @@ input,select{font-family:inherit}
 .modal-foot{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;border-top:1px solid var(--line);background:hsl(212 13% 5% / .4);padding:14px 20px}
 .modal-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-left:auto}
 
+@media (max-width:639.98px){
+  .providers-label,.providers-chev{display:none}
+}
 @media (max-width:760px){
   .wrap{padding:18px 14px 44px}
   .hd h1{font-size:18px}
@@ -201,7 +206,6 @@ input,select{font-family:inherit}
   .pmain{padding:16px 0 32px}
   .prail{padding:0 16px}
   .bcard{padding:10px}
-  .providers-label{display:none}
   .bcard-body{padding:12px}
   .bctrl-actions{width:100%}
   .bctrl-actions .btn{flex:1}
@@ -273,11 +277,11 @@ input,select{font-family:inherit}
               <span class="bcard-sub"><span>2 sessions</span><span class="meta"></span><span>v0.7.504</span></span>
             </span>
           </button>
-          <button type="button" class="providers-btn" aria-expanded="true" aria-controls="bridge-card-body" title="Provider access on this computer">
-            <span class="providers-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M5 4v9M10 4v9M3 7h5M8 7h5"/></svg></span>
+          <button type="button" class="providers-btn" aria-expanded="true" aria-controls="bridge-card-body" aria-label="Hide provider access" title="Provider access on this computer">
+            <span class="providers-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2 2 5l6 3 6-3-6-3ZM2 8l6 3 6-3M2 11l6 3 6-3" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
             <span class="providers-label">Providers</span>
             <span class="providers-count">3</span>
-            <span class="providers-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="providers-chev" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M4.5 2 10.5 6l-6 4V2Z"/></svg></span>
           </button>
         </section>
 
@@ -295,7 +299,7 @@ input,select{font-family:inherit}
             <div class="rt-row">
               <span class="rt-glyph" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="10.3" y="3" width="3.4" height="18" rx="1.7"/><rect x="10.3" y="3" width="3.4" height="18" rx="1.7" transform="rotate(60 12 12)"/><rect x="10.3" y="3" width="3.4" height="18" rx="1.7" transform="rotate(120 12 12)"/></svg></span>
               <div class="rt-id"><div class="rt-name">Claude Code</div><div class="rt-sub">Anthropic</div></div>
-              <div class="rt-toggle"><span class="rt-state">In picker</span><button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Show Claude Code in terminal picker"></button></div>
+              <div class="rt-toggle"><span class="rt-state">Active</span><button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Show Claude Code in terminal picker"></button></div>
             </div>
             <div class="rt-row">
               <span class="rt-glyph" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 64 64" fill="none"><path d="M15 16.5 30.5 32 15 47.5" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 47.5h15" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></span>
@@ -303,14 +307,14 @@ input,select{font-family:inherit}
               <div class="rt-toggle"><span class="rt-state">Hidden</span><button type="button" class="toggle" role="switch" aria-checked="false" aria-label="Show Codex in terminal picker"></button></div>
             </div>
             <div class="rt-row">
+              <span class="rt-glyph" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 64 64" fill="none"><path d="M15 49.5 32 14.5 49 49.5" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.5 37h17" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></span>
+              <div class="rt-id"><div class="rt-name">Antigravity</div><div class="rt-sub">Google</div></div>
+              <div class="rt-toggle"><span class="rt-state">Active</span><button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Show Antigravity in terminal picker"></button></div>
+            </div>
+            <div class="rt-row">
               <span class="rt-glyph" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 4.5v15M17.5 4.5v15M6.5 12h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
               <div class="rt-id"><div class="rt-name">Hermes</div><div class="rt-sub">Nous Portal</div></div>
               <div class="rt-toggle"><span class="rt-state">Hidden</span><button type="button" class="toggle" role="switch" aria-checked="false" aria-label="Show Hermes in terminal picker"></button></div>
-            </div>
-            <div class="rt-row">
-              <span class="rt-glyph" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 64 64" fill="none"><path d="M15 49.5 32 14.5 49 49.5" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.5 37h17" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></span>
-              <div class="rt-id"><div class="rt-name">Antigravity</div><div class="rt-sub">Google</div></div>
-              <div class="rt-toggle"><span class="rt-state">In picker</span><button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Show Antigravity in terminal picker"></button></div>
             </div>
           </div>
 
@@ -477,10 +481,11 @@ input,select{font-family:inherit}
               <span class="bcard-title">Maxs-MBP-3.lan</span>
               <span class="bcard-sub"><span>2 sessions</span><span class="meta"></span><span>v0.7.504</span></span>
             </span>
-            <span class="providers-btn">
-              <span class="providers-ico"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M5 4v9M10 4v9M3 7h5M8 7h5"/></svg></span>
+            <span class="providers-btn" aria-expanded="true">
+              <span class="providers-ico"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2 2 5l6 3 6-3-6-3ZM2 8l6 3 6-3M2 11l6 3 6-3" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
               <span class="providers-label">Providers</span>
               <span class="providers-count">3</span>
+              <span class="providers-chev"><svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M4.5 2 10.5 6l-6 4V2Z"/></svg></span>
             </span>
           </section>
           <div class="bcard-body">
