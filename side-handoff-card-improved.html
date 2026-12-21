@@ -109,7 +109,6 @@
     font-weight:500;
     white-space:nowrap;
   }
-  .handoff__mark .arrow{font-size:13px;line-height:1;transform:translateY(-.5px)}
   .handoff__lane{
     min-width:0;
     padding-left:12px;
@@ -120,13 +119,6 @@
     text-overflow:ellipsis;
     white-space:nowrap;
   }
-  .handoff__meta{
-    margin-left:auto;
-    color:hsl(var(--faint));
-    font-size:10.5px;
-    white-space:nowrap;
-  }
-  .handoff__meta .sep{color:hsl(var(--line-s));margin:0 6px}
 
   .handoff__body{
     padding:14px var(--card-pad-x) 15px;
@@ -163,10 +155,10 @@
   .conclusion{
     margin:0;
     color:hsl(var(--ink));
-    font-size:15.5px;
+    font-size:14px;
     font-weight:600;
-    line-height:1.42;
-    letter-spacing:-.006em;
+    line-height:1.45;
+    letter-spacing:0;
     text-wrap:pretty;
   }
   .conclusion .quote{color:hsl(var(--muted));font-weight:500}
@@ -282,13 +274,10 @@
     .canvas__bar-right{display:none}
     .handoff__head{padding:10px 12px;gap:6px 10px}
     .handoff__lane{order:3;flex:1 0 100%;padding-left:0;border-left:0;font-size:10.5px}
-    .handoff__meta{margin-left:0;font-size:10px}
-    .handoff__meta .sep{margin:0 4px}
     .handoff__body{padding:13px 12px 14px}
     .row{display:block}
     .row + .row{margin-top:12px}
     .label{margin-bottom:4px}
-    .conclusion{font-size:15px}
     .evidence li{font-size:13px;grid-template-columns:20px minmax(0,1fr);column-gap:6px}
     .handoff__foot{padding:10px 12px;align-items:flex-start}
     .handoff__ref{flex:1 0 100%;font-size:10px}
@@ -307,9 +296,8 @@
 
   <article class="handoff" aria-label="Side handoff from Claude plan usage live read">
     <header class="handoff__head">
-      <span class="handoff__mark"><span class="arrow" aria-hidden="true">↳</span>side handoff</span>
+      <span class="handoff__mark">Handoff from the side lane</span>
       <span class="handoff__lane">Claude plan usage live read</span>
-      <span class="handoff__meta">brought to main by Maks<span class="sep">·</span>00:38</span>
     </header>
 
     <div class="handoff__body">
@@ -345,7 +333,7 @@
     </div>
 
     <footer class="handoff__foot">
-      <span class="handoff__ref"><b>Full transcript</b> · side lane 554da48f</span>
+      <span class="handoff__ref"><b>Full transcript</b> is visible in the side lane terminal</span>
       <span class="handoff__actions">
         <button type="button" class="btn btn--copy">
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6.5" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M2 8V2.4c0-.5.4-.9.9-.9H7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
