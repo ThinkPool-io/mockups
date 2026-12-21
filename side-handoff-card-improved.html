@@ -110,15 +110,30 @@
     white-space:nowrap;
   }
   .handoff__lane{
+    appearance:none;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
     min-width:0;
-    padding-left:12px;
+    max-width:100%;
+    padding:4px 0 4px 12px;
+    margin:-4px 0;
+    border:0;
     border-left:1px solid hsl(var(--line-s));
+    border-radius:0;
+    background:transparent;
     color:hsl(var(--ink));
+    font:inherit;
     font-weight:500;
-    overflow:hidden;
-    text-overflow:ellipsis;
+    text-align:left;
     white-space:nowrap;
+    cursor:pointer;
   }
+  .handoff__lane-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .handoff__lane-arrow{flex:none;color:hsl(var(--faint))}
+  .handoff__lane:hover .handoff__lane-name{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .handoff__lane:hover .handoff__lane-arrow{color:hsl(var(--pool-br));transform:translate(1px,-1px)}
+  .handoff__lane:focus-visible{outline:2px solid hsl(var(--pool));outline-offset:3px;border-radius:3px}
 
   .handoff__body{
     padding:14px var(--card-pad-x) 15px;
@@ -225,46 +240,6 @@
     color:hsl(var(--faint));
   }
   .handoff__ref{min-width:0;overflow-wrap:anywhere;color:hsl(var(--ink))}
-  .handoff__actions{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    flex:none;
-    margin-left:auto;
-  }
-
-  .btn{
-    appearance:none;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:6px;
-    min-height:32px;
-    padding:0 10px;
-    border:1px solid hsl(var(--line));
-    border-radius:6px;
-    background:transparent;
-    color:hsl(var(--muted));
-    font-family:var(--font-mono);
-    font-size:10.5px;
-    font-weight:500;
-    line-height:1;
-    white-space:nowrap;
-    cursor:pointer;
-  }
-  .btn:hover{border-color:hsl(var(--line-s));color:hsl(var(--ink))}
-  .btn:focus-visible{outline:2px solid hsl(var(--pool));outline-offset:2px}
-  .btn--primary{
-    border-color:hsl(var(--cyan) / .45);
-    background:hsl(var(--cyan) / .08);
-    color:hsl(var(--pool-br));
-  }
-  .btn--primary:hover{
-    border-color:hsl(var(--cyan) / .72);
-    background:hsl(var(--cyan) / .14);
-    color:hsl(var(--ink));
-  }
-  .btn svg{flex:none}
 
   /* ── Mobile 390 × 844 ────────────────────────────────────────────────── */
   @media (max-width: 640px){
@@ -272,17 +247,14 @@
     .canvas__bar{margin-bottom:16px}
     .canvas__bar-right{display:none}
     .handoff__head{padding:10px 12px;gap:6px 10px}
-    .handoff__lane{order:3;flex:1 0 100%;padding-left:0;border-left:0;font-size:10.5px}
+    .handoff__lane{order:3;flex:1 0 100%;padding:4px 0;border-left:0;font-size:10.5px}
     .handoff__body{padding:13px 12px 14px}
     .row{display:block}
     .row + .row{margin-top:12px}
     .label{margin-bottom:4px}
     .evidence li{font-size:13px;grid-template-columns:20px minmax(0,1fr);column-gap:6px}
-    .handoff__foot{padding:10px 12px;align-items:flex-start}
+    .handoff__foot{padding:10px 12px}
     .handoff__ref{flex:1 0 100%;font-size:10px}
-    .handoff__actions{margin-left:0;flex:1 0 100%;gap:8px}
-    .btn{min-height:44px;padding:0 14px;flex:1 1 auto;font-size:11px}
-    .btn--copy{flex:0 0 auto}
   }
 </style>
 </head>
@@ -296,7 +268,10 @@
   <article class="handoff" aria-label="Side handoff from Claude plan usage live read">
     <header class="handoff__head">
       <span class="handoff__mark">Handoff from the side lane</span>
-      <span class="handoff__lane">Claude plan usage live read</span>
+      <button type="button" class="handoff__lane" title="Open the side lane">
+        <span class="handoff__lane-name">Claude plan usage live read</span>
+        <svg class="handoff__lane-arrow" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.7 3.5h3.8v3.8" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </header>
 
     <div class="handoff__body">
@@ -333,16 +308,6 @@
 
     <footer class="handoff__foot">
       <span class="handoff__ref">Full transcript is visible in the side lane terminal</span>
-      <span class="handoff__actions">
-        <button type="button" class="btn btn--copy">
-          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6.5" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M2 8V2.4c0-.5.4-.9.9-.9H7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
-          Copy
-        </button>
-        <button type="button" class="btn btn--primary">
-          Open side lane
-          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.7 3.5h3.8v3.8" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </span>
     </footer>
   </article>
 </main>
