@@ -153,6 +153,7 @@ body{margin:0;background:var(--page);color:var(--page-muted);font-family:var(--m
 .resolved{border:1px solid hsl(150 66% 56% / .4);border-radius:12px;background:hsl(150 66% 56% / .05);margin:8px 0;padding:10px 13px;font-family:var(--sans);font-size:12.5px;line-height:1.45}
 .resolved b{color:var(--c-ok);font-weight:700}
 .resolved span{color:var(--c-muted)}
+.resolved-line{margin-top:6px;color:var(--c-ink);overflow-wrap:anywhere;word-break:break-word}
 
 /* control line (structured.jsx, evt.kind === 'control' without by) */
 .ctl{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:start;color:var(--c-muted);font-family:var(--mono);font-size:12px;line-height:1.5;margin:3px 0;overflow-wrap:anywhere}
@@ -266,7 +267,7 @@ body{margin:0;background:var(--page);color:var(--page-muted);font-family:var(--m
           </div>
           <div class="mcard-lead">Agents can recall this fact in future sessions.</div>
           <div class="cand">Gifts: parents’ e-ink frame must run over USB, no app account (2026-12-21)</div>
-          <div class="mcard-meta">Undo any time in Settings or type /profile undo</div>
+          <div class="mcard-meta">You can edit the memory in Settings or type /profile undo</div>
           <div class="mcard-actions">
             <button class="btn btn-remember" type="button">Remember</button>
             <button class="btn btn-ghost" type="button">Not now</button>
@@ -310,12 +311,11 @@ body{margin:0;background:var(--page);color:var(--page-muted);font-family:var(--m
   </div>
   <div class="states">
     <div class="state">
-      <div class="state-cap"><span class="cap-k">Remember</span><b>brief resolved note, then today’s control line</b></div>
+      <div class="state-cap"><span class="cap-k">Remember</span><b>resolved note with the saved memory line</b></div>
       <div class="slice tp">
-        <div class="resolved"><b>✓ Memory saved</b></div>
-        <div class="ctl">
-          <span class="mk" aria-hidden="true">◆</span>
-          <span>Saved to profile · Preferences: Gifts: parents’ e-ink frame must run over USB, no app account (2026-12-21) · /profile undo reverts the last change</span>
+        <div class="resolved">
+          <b>✓ Memory saved</b>
+          <div class="resolved-line">Preferences: Gifts: parents’ e-ink frame must run over USB, no app account (2026-12-21)</div>
         </div>
       </div>
     </div>
