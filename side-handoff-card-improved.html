@@ -162,7 +162,6 @@
     overflow-wrap:anywhere;
     text-wrap:pretty;
   }
-  .conclusion .quote{color:hsl(var(--muted));font-weight:400}
 
   .evidence{
     list-style:none;
@@ -225,8 +224,7 @@
     line-height:1.5;
     color:hsl(var(--faint));
   }
-  .handoff__ref{min-width:0;overflow-wrap:anywhere}
-  .handoff__ref b{color:hsl(var(--muted));font-weight:500}
+  .handoff__ref{min-width:0;overflow-wrap:anywhere;color:hsl(var(--ink))}
   .handoff__actions{
     display:flex;
     align-items:center;
@@ -310,7 +308,7 @@
       <div class="row">
         <div class="label">Conclusion</div>
         <div class="row__main">
-          <p class="conclusion">Yes. Claude plan usage can be read live. <span class="quote">“Snapshot from the latest turn only”</span> is not a platform limit.</p>
+          <p class="conclusion">Yes. Claude plan usage can be read live. “Snapshot from the latest turn only” is not a platform limit.</p>
         </div>
       </div>
 
@@ -334,7 +332,7 @@
     </div>
 
     <footer class="handoff__foot">
-      <span class="handoff__ref"><b>Full transcript</b> is visible in the side lane terminal</span>
+      <span class="handoff__ref">Full transcript is visible in the side lane terminal</span>
       <span class="handoff__actions">
         <button type="button" class="btn btn--copy">
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6.5" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M2 8V2.4c0-.5.4-.9.9-.9H7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
