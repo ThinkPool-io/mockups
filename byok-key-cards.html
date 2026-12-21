@@ -57,7 +57,7 @@ input,select{font-family:inherit}
 .seg-btn + .seg-btn{border-left:1px solid var(--line)}
 .seg-btn:hover{color:var(--ink)}
 .seg-btn.is-on{background:hsl(212 26% 21%);color:var(--ink)}
-.seg-btn:focus-visible,.pcard-head:focus-visible,.madd-btn:focus-visible,.addkey-link:focus-visible,.btn:focus-visible,.iconbtn:focus-visible{border-radius:6px;outline:2px solid var(--pool);outline-offset:2px}
+.seg-btn:focus-visible,.pcard-head:focus-visible,.madd-btn:focus-visible,.addkey-link:focus-visible,.btn:focus-visible,.iconbtn:focus-visible,.modal-x:focus-visible{border-radius:6px;outline:2px solid var(--pool);outline-offset:2px}
 .studio-hint{font-size:10.5px;color:var(--faint);white-space:nowrap}
 
 /* ── product frame: /code dashboard tokens from theme.css ──────── */
@@ -130,7 +130,7 @@ input,select{font-family:inherit}
 .pk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
 .addkey-link{appearance:none;border:0;background:transparent;padding:4px 2px;color:var(--faint);font-family:var(--mono);font-size:11px;cursor:pointer}
 .addkey-link:hover{color:var(--ink)}
-.pk-grid{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.pk-grid{margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
 
 .pcard{border:1px solid var(--line);border-radius:8px;background:var(--k-bg);overflow:hidden;transition:border-color .15s}
 .pcard:hover{border-color:var(--line-s)}
@@ -170,20 +170,28 @@ input,select{font-family:inherit}
 .mform-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:1px}
 .mhint{font-size:11px;color:var(--faint)}
 
-/* add-key form */
-.keyform{margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--raised)}
-.keyform-k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+/* add-key popup */
 .kf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .kf-grid .span2{grid-column:1 / -1}
 .kf-subdiv{display:flex;align-items:center;gap:8px;margin:14px 0 10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .kf-subdiv::after{content:"";height:1px;flex:1;background:var(--line)}
 .kf-note{margin-top:12px;padding:10px 12px;border:1px solid hsl(152 40% 58% / .2);border-radius:6px;background:hsl(152 40% 58% / .05);font-size:11.5px;line-height:1.55;color:var(--muted)}
-.kf-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
 
-.custody{display:flex;align-items:center;gap:10px;margin-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-.custody .lock{display:inline-flex;align-items:center;gap:6px;color:var(--k-ok);white-space:nowrap}
-.custody .rule{height:1px;flex:1;background:var(--line)}
-.custody .path{text-transform:none;letter-spacing:.04em}
+.state-label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 2px 8px;font-family:var(--mono)}
+.state-note{font-size:10.5px;color:var(--faint)}
+.popup-stage{position:relative;min-height:660px;display:flex;align-items:center;justify-content:center;padding:36px 20px;background:var(--bg)}
+.popup-under{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none}
+.popup-under .prail{padding-top:24px}
+.popup-under .bcard-body{margin-top:8px;border:1px solid var(--line);border-radius:10px}
+.popup-scrim{position:absolute;inset:0;background:hsl(212 13% 5% / .8);backdrop-filter:blur(9px)}
+.modal{position:relative;z-index:1;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);box-shadow:0 50px 120px -30px rgba(0,0,0,.85)}
+.modal-head{display:flex;flex:none;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:16px 20px}
+.modal-title{margin:0;min-width:0;flex:1;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+.modal-x{display:grid;width:28px;height:28px;flex:none;place-items:center;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--faint);cursor:pointer}
+.modal-x:hover{border-color:var(--line-strong);color:var(--ink)}
+.modal-body{flex:1;overflow-y:auto;padding:20px}
+.modal-foot{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;border-top:1px solid var(--line);background:hsl(212 13% 5% / .4);padding:14px 20px}
+.modal-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-left:auto}
 
 @media (max-width:760px){
   .wrap{padding:18px 14px 44px}
@@ -207,7 +215,14 @@ input,select{font-family:inherit}
   .mform-actions .btn{min-height:40px}
   .iconbtn{width:34px;height:34px}
   .studio-hint{display:none}
-  .custody .path{display:none}
+  .popup-stage{min-height:0;padding:20px 12px}
+  .modal{width:100%}
+  .modal-head{padding:14px 16px}
+  .modal-title{font-size:19px}
+  .modal-body{padding:16px}
+  .modal-foot{padding:12px 16px}
+  .modal-actions{width:100%;margin-left:0}
+  .modal-actions .btn{flex:1;min-height:40px}
 }
 </style>
 </head>
@@ -217,7 +232,7 @@ input,select{font-family:inherit}
   <header class="hd">
     <div class="eyebrow">thinkpool Code · provider keys</div>
     <h1>A card is a key, not a model</h1>
-    <p>One card per provider key: provider name and key hint on the header, models inside. Click a card to expand its models (display name and model ID) and add another model on the same key without retyping it. The provider name comes from the bridge, derived from the base URL or preset, so an OpenRouter key reads OpenRouter instead of the selected model.</p>
+    <p>One card per provider key: provider name and key hint on the header, models inside. Cards sit two per row like the runtimes above. Click a card to expand its models (display name and model ID) and add another model on the same key without retyping it; + Add key opens a popup to add a provider key. The provider name comes from the bridge, derived from the base URL or preset, so an OpenRouter key reads OpenRouter instead of the selected model.</p>
   </header>
 
   <div class="studio" role="group" aria-label="Mockup controls">
@@ -226,7 +241,7 @@ input,select{font-family:inherit}
       <div class="seg" role="group" aria-label="View">
         <button type="button" class="seg-btn is-on" data-view-btn="key" aria-pressed="true">Key view</button>
         <button type="button" class="seg-btn" data-view-btn="collapsed" aria-pressed="false">All collapsed</button>
-        <button type="button" class="seg-btn" data-view-btn="addkey" aria-pressed="false">Add key</button>
+        <button type="button" class="seg-btn" data-view-btn="addkey" aria-pressed="false">Add key popup</button>
       </div>
     </div>
     <span class="studio-hint">Click any key header to expand</span>
@@ -301,7 +316,7 @@ input,select{font-family:inherit}
 
           <div class="pk-head">
             <div class="sect-label">Provider keys</div>
-            <button type="button" class="addkey-link" id="addKeyToggle" aria-expanded="false" aria-controls="keyForm">+ Add key</button>
+            <button type="button" class="addkey-link" id="addKeyToggle" aria-haspopup="dialog" aria-controls="addKeyDialog">+ Add key</button>
           </div>
 
           <div class="pk-grid" id="pkGrid">
@@ -438,69 +453,129 @@ input,select{font-family:inherit}
 
           </div>
 
-          <!-- key-first add form (hidden in the default view) -->
-          <div class="keyform" id="keyForm" hidden>
-            <div class="keyform-k">Add provider key</div>
-            <div class="kf-grid">
-              <div>
-                <label class="flabel" for="kf-preset">Provider preset</label>
-                <select class="fselect" id="kf-preset">
-                  <option selected>OpenRouter</option>
-                  <option>DeepSeek</option>
-                  <option>z.ai: GLM</option>
-                  <option>Moonshot: Kimi</option>
-                  <option>MiniMax</option>
-                  <option>Local: LM Studio</option>
-                  <option>Custom</option>
-                </select>
-              </div>
-              <div>
-                <label class="flabel" for="kf-provider">Provider name</label>
-                <input class="finput" id="kf-provider" type="text" value="OpenRouter">
-              </div>
-              <div class="span2">
-                <label class="flabel" for="kf-base">Base URL</label>
-                <input class="finput" id="kf-base" type="text" value="https://openrouter.ai/api" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
-              </div>
-              <div class="span2">
-                <label class="flabel" for="kf-key">API key</label>
-                <input class="finput" id="kf-key" type="password" placeholder="sk-or-…" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
-              </div>
-            </div>
-            <div class="kf-subdiv">First model (optional)</div>
-            <div class="kf-grid">
-              <div>
-                <label class="flabel" for="kf-model-id">Model ID</label>
-                <input class="finput" id="kf-model-id" type="text" placeholder="anthropic/claude-haiku-4.5" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
-              </div>
-              <div>
-                <label class="flabel" for="kf-model-name">Display name <span class="opt">(optional)</span></label>
-                <input class="finput" id="kf-model-name" type="text" placeholder="Claude Haiku 4.5">
-              </div>
-            </div>
-            <div class="kf-note">The key is encrypted in this browser to the bridge’s public key. thinkpool relays the sealed envelope but cannot decrypt it. The readable key is stored only on the bridge computer.</div>
-            <div class="kf-actions">
-              <button type="button" class="btn btn-primary">Add provider key</button>
-              <button type="button" class="btn btn-ghost" id="keyFormCancel">Cancel</button>
-              <span class="mhint">Sealed in your browser · readable only by this bridge</span>
-            </div>
-          </div>
-
-          <div class="custody">
-            <span class="lock"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" stroke="currentColor" stroke-width="1.3"/><path d="M5.2 7V4.9a2.8 2.8 0 0 1 5.6 0V7" stroke="currentColor" stroke-width="1.3"/></svg>keys stay on the bridge computer</span>
-            <span class="rule" aria-hidden="true"></span>
-            <span class="path">~/.thinkpool-pair</span>
-          </div>
         </div>
 
       </div>
     </main>
   </section>
 
+  <!-- ── PRODUCT FRAME: Add provider key popup, opened from + Add key ── -->
+  <div class="state-label">
+    <span class="studio-k">Popup state</span>
+    <span class="state-note">+ Add key opens this dialog over the bridge card</span>
+  </div>
+
+  <section class="frame tp" aria-label="Add provider key popup">
+    <div class="popup-stage">
+      <div class="popup-under" aria-hidden="true">
+        <div class="prail">
+          <section class="bcard">
+            <span class="bcard-mark">
+              <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><rect width="512" height="512" rx="112" ry="112" fill="hsl(212 18% 10%)"/><circle cx="256" cy="256" r="172" fill="none" stroke="#1A6EF4" stroke-width="40"/><g transform="translate(107.2 107.2) scale(12.4)"><path d="M12 3c-5 5-7 8-7 11a7 7 0 0 0 14 0c0-3-2-6-7-11Z" fill="#1A6EF4"/></g></svg>
+            </span>
+            <span class="bcard-text">
+              <span class="bcard-title">Maxs-MBP-3.lan</span>
+              <span class="bcard-sub"><span>2 sessions</span><span class="meta"></span><span>v0.7.504</span></span>
+            </span>
+            <span class="providers-btn">
+              <span class="providers-ico"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M5 4v9M10 4v9M3 7h5M8 7h5"/></svg></span>
+              <span class="providers-label">Providers</span>
+              <span class="providers-count">3</span>
+            </span>
+          </section>
+          <div class="bcard-body">
+            <div class="sect-label">Provider keys</div>
+            <div class="pk-grid">
+              <div class="pcard">
+                <div class="pcard-head">
+                  <span class="pcard-glyph">⌘</span>
+                  <span class="pcard-id"><span class="pcard-name">OpenRouter</span><span class="pcard-sub"><span>····9f2c</span><span class="dot-sep">·</span><span>2 models</span></span></span>
+                  <span class="pcard-chev"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </div>
+              <div class="pcard">
+                <div class="pcard-head">
+                  <span class="pcard-glyph">⌘</span>
+                  <span class="pcard-id"><span class="pcard-name">z.ai</span><span class="pcard-sub"><span>····m3Gp</span><span class="dot-sep">·</span><span>2 models</span></span></span>
+                  <span class="pcard-chev"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </div>
+              <div class="pcard">
+                <div class="pcard-head">
+                  <span class="pcard-glyph">⌘</span>
+                  <span class="pcard-id"><span class="pcard-name">DeepSeek</span><span class="pcard-sub"><span>····7b2d</span><span class="dot-sep">·</span><span>1 model</span></span></span>
+                  <span class="pcard-chev"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="popup-scrim" aria-hidden="true"></div>
+
+      <div class="modal" id="addKeyDialog" role="dialog" aria-modal="true" aria-labelledby="addKeyTitle">
+        <div class="modal-head">
+          <h2 class="modal-title" id="addKeyTitle">Add provider key</h2>
+          <button type="button" class="modal-x" aria-label="Close">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="kf-grid">
+            <div>
+              <label class="flabel" for="kf-preset">Provider preset</label>
+              <select class="fselect" id="kf-preset">
+                <option selected>OpenRouter</option>
+                <option>DeepSeek</option>
+                <option>z.ai: GLM</option>
+                <option>Moonshot: Kimi</option>
+                <option>MiniMax</option>
+                <option>Local: LM Studio</option>
+                <option>Custom</option>
+              </select>
+            </div>
+            <div>
+              <label class="flabel" for="kf-provider">Provider name</label>
+              <input class="finput" id="kf-provider" type="text" value="OpenRouter" placeholder="OpenRouter">
+            </div>
+            <div class="span2">
+              <label class="flabel" for="kf-base">Base URL</label>
+              <input class="finput" id="kf-base" type="text" value="https://openrouter.ai/api" placeholder="https://openrouter.ai/api" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+            </div>
+            <div class="span2">
+              <label class="flabel" for="kf-key">API key</label>
+              <input class="finput" id="kf-key" type="password" placeholder="sk-or-…" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+            </div>
+          </div>
+          <div class="kf-subdiv">First model (optional)</div>
+          <div class="kf-grid">
+            <div>
+              <label class="flabel" for="kf-model-id">Model ID</label>
+              <input class="finput" id="kf-model-id" type="text" placeholder="anthropic/claude-haiku-4.5" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+            </div>
+            <div>
+              <label class="flabel" for="kf-model-name">Display name <span class="opt">(optional)</span></label>
+              <input class="finput" id="kf-model-name" type="text" placeholder="Claude Haiku 4.5">
+            </div>
+          </div>
+          <div class="kf-note">The key is encrypted in this browser to the bridge’s public key. thinkpool relays the sealed envelope but cannot decrypt it. The readable key is stored only on the bridge computer.</div>
+        </div>
+        <div class="modal-foot">
+          <span class="mhint">Sealed in your browser · readable only by this bridge</span>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost">Cancel</button>
+            <button type="button" class="btn btn-primary">Add provider key</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </div>
 <script>
 (function(){
-  const cards = [...document.querySelectorAll('.pcard')];
+  const cards = [...document.querySelectorAll('#pkGrid .pcard')];
+  const addKeyDialog = document.getElementById('addKeyDialog');
   function setCard(card, open){
     card.classList.toggle('open', open);
     const head = card.querySelector('.pcard-head');
@@ -529,32 +604,27 @@ input,select{font-family:inherit}
       if (trigger) { trigger.hidden = false; trigger.setAttribute('aria-expanded','false'); }
     });
   });
-  const keyForm = document.getElementById('keyForm');
   const addKey = document.getElementById('addKeyToggle');
-  function setKeyForm(open){
-    keyForm.hidden = !open;
-    addKey.setAttribute('aria-expanded', String(open));
+  function showPopup(){
+    addKeyDialog?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
-  addKey.addEventListener('click', ()=> setKeyForm(keyForm.hidden));
-  document.getElementById('keyFormCancel').addEventListener('click', ()=> setKeyForm(false));
+  addKey.addEventListener('click', showPopup);
   document.querySelectorAll('[data-view-btn]').forEach((btn)=>{
     btn.addEventListener('click', ()=>{
       document.querySelectorAll('[data-view-btn]').forEach((b)=> b.setAttribute('aria-pressed', String(b===btn)));
       document.querySelectorAll('[data-view-btn]').forEach((b)=> b.classList.toggle('is-on', b===btn));
       const view = btn.getAttribute('data-view-btn');
       if (view === 'key') {
-        setKeyForm(false);
         cards.forEach((c)=> setCard(c, c.id === 'card-openrouter'));
         document.getElementById('openrouter-form').hidden = false;
         document.querySelector('[data-toggle-form="openrouter-form"]').hidden = true;
         document.querySelector('[data-toggle-form="openrouter-form"]').setAttribute('aria-expanded','true');
         document.querySelectorAll('[data-toggle-form]:not([data-toggle-form="openrouter-form"])').forEach((b)=>{ b.hidden = false; });
       } else if (view === 'collapsed') {
-        setKeyForm(false);
         cards.forEach((c)=> setCard(c, false));
       } else if (view === 'addkey') {
         cards.forEach((c)=> setCard(c, false));
-        setKeyForm(true);
+        showPopup();
       }
     });
   });
