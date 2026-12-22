@@ -106,8 +106,9 @@ body{margin:0;background:var(--page);color:var(--page-muted);font-family:var(--m
 .cand{margin-top:8px;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--c-poolhi);background:var(--c-term);border-radius:6px;padding:6px 8px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .cand .pm{color:var(--c-faint)}
 .mcard-meta{margin-top:8px;font-family:var(--sans);font-size:11.5px;line-height:1.45;color:var(--c-faint)}
+.resolved-meta{margin-top:6px;color:var(--c-faint);font-size:11.5px;line-height:1.45}
 .mcard-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
-.btn{font-family:var(--sans);font-size:12px;font-weight:600;line-height:1.35;padding:6px 14px;border-radius:8px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-family:var(--sans);font-size:12px;font-weight:600;line-height:1.35;padding:6px 14px;border-radius:8px;cursor:pointer}
 .btn-remember{border:1px solid var(--c-pool);background:var(--c-pool);color:var(--c-term)}
 .btn-remember:hover{filter:brightness(1.06)}
 .btn-ghost{border:1px solid var(--c-lines);background:transparent;color:var(--c-inks)}
@@ -206,24 +207,24 @@ body{margin:0;background:var(--page);color:var(--page-muted);font-family:var(--m
   <header class="hd">
     <div class="eyebrow">thinkpool · design mockup · personal session</div>
     <h1>“Remember this?” card inside the session</h1>
-    <p>The agent stops writing to the profile silently. When it finds a durable fact, it pins one offer card above the composer, the same slot a permission card uses. The card shows the exact line and its profile section. Nothing is written until Remember.</p>
+    <p>An explicit “remember this”, change, or forget request saves directly with update_profile. When the agent notices a durable fact on its own, it proposes it with propose_profile and pins one offer card above the composer, the same slot a permission card uses. The card shows the exact line Remember will save. Nothing is written until Remember.</p>
   </header>
 
   <!-- ── THE SESSION SLICE ─────────────────────────────────────────────── -->
-  <div class="console tp" role="img" aria-label="thinkpool personal session titled E-ink photo frame for Vilnius. Under a collapsed Exposed thought, the assistant replies that the Boox 13.3 inch frame is the pick. Above the composer a Remember this? card offers to save one Preferences line: Gifts: parents’ e-ink frame must run over USB, no app account (2026-12-21), with Remember and Not now buttons.">
+  <div class="console tp" role="img" aria-label="thinkpool personal session titled Answer style preferences. Under a collapsed Exposed thought, the assistant replies that it will keep answers short and skip the recap. Above the composer a Remember this? card offers to save one profile line: Prefers short, direct answers (2026-12-22), with Remember and Not now buttons.">
 
     <!-- desktop tab strip -->
     <div class="tabs bar-d">
       <div class="tabs-l">
         <div class="tab">
           <span class="run-dot"></span>
-          <span class="tab-name">E-ink photo frame for Vilnius<svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0 L5 6 L10 0 Z"/></svg></span>
+          <span class="tab-name">Answer style preferences<svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0 L5 6 L10 0 Z"/></svg></span>
           <span class="tab-ul"></span>
         </div>
       </div>
       <div class="tabs-r">
         <span class="cell" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-        <span class="sess"><b>E-ink photo frame for Vilnius</b><i>session</i></span>
+        <span class="sess"><b>Answer style preferences</b><i>session</i></span>
         <span class="cell" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
       </div>
     </div>
@@ -232,7 +233,7 @@ body{margin:0;background:var(--page);color:var(--page-muted);font-family:var(--m
     <div class="bar-m">
       <button class="mb-btn" type="button">
         <span class="mb-mark"><span class="mark-ok"></span></span>
-        <span class="mb-name">E-ink photo frame for Vilnius</span>
+        <span class="mb-name">Answer style preferences</span>
       </button>
       <span class="mcell" aria-hidden="true"><svg width="22" height="22" viewBox="0 0.5 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3Z"/><rect x="8" y="11" width="2" height="2" rx="0.4" fill="currentColor" stroke="none"/><rect x="14" y="11" width="2" height="2" rx="0.4" fill="currentColor" stroke="none"/></svg></span>
       <span class="mcell" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
@@ -254,20 +255,19 @@ body{margin:0;background:var(--page);color:var(--page-muted);font-family:var(--m
           <!-- assistant text row -->
           <div class="arow">
             <span class="agutter" aria-hidden="true"><span class="adot"></span></span>
-            <div class="abody">Both frames fit the shelf. The Boox 13.3" is the one: 60-day battery, USB drag-and-drop, no app account. The 10.3" saves €120 but you would charge it weekly.</div>
+            <div class="abody">Got it. I will keep answers short and direct, and skip the recap before the point.</div>
           </div>
         </div>
       </div>
 
       <!-- pinned card zone, above the composer -->
       <div class="cards">
-        <div class="mcard" role="group" aria-label="Remember this? Save to preferences">
+        <div class="mcard" role="group" aria-label="Remember this? Save one profile line">
           <div class="mcard-top">
             <span class="mcard-kicker">Remember this?</span>
           </div>
           <div class="mcard-lead">Agents can recall this fact in future assistant sessions.</div>
-          <div class="cand">Gifts: parents’ e-ink frame must run over USB, no app account (2026-12-21)</div>
-          <div class="mcard-meta">You can edit the memory in Settings or type /profile undo</div>
+          <div class="cand">Prefers short, direct answers (2026-12-22)</div>
           <div class="mcard-actions">
             <button class="btn btn-remember" type="button">Remember</button>
             <button class="btn btn-ghost" type="button">Not now</button>
@@ -287,7 +287,7 @@ body{margin:0;background:var(--page);color:var(--page-muted);font-family:var(--m
       <!-- suggested next prompt -->
       <div class="suggest">
         <span class="suggest-k">↳ suggested</span>
-        <span class="suggest-t">find cheapest Boox 13.3 in Vilnius</span>
+        <span class="suggest-t">summarize my open projects</span>
         <span class="suggest-tab">tab</span>
       </div>
 
@@ -315,7 +315,8 @@ body{margin:0;background:var(--page);color:var(--page-muted);font-family:var(--m
       <div class="slice tp">
         <div class="resolved">
           <b>Memory saved</b>
-          <div class="resolved-line">Preferences: Gifts: parents’ e-ink frame must run over USB, no app account (2026-12-21)</div>
+          <div class="resolved-line">Preferences: Prefers short, direct answers (2026-12-22)</div>
+          <div class="resolved-meta">You can edit the memory in Settings or type /profile undo</div>
         </div>
       </div>
     </div>
@@ -328,22 +329,22 @@ body{margin:0;background:var(--page);color:var(--page-muted);font-family:var(--m
   <!-- ── RULES ─────────────────────────────────────────────────────────── -->
   <div class="rules">
     <div class="rule">
-      <h3>Offer, not save</h3>
-      <p>The agent calls <code>propose_profile</code> instead of writing. The bridge edits the profile only when you tap <b>Remember</b>, so the old silent save path is gone.</p>
+      <h3>Two save paths</h3>
+      <p>An explicit “remember this”, change, or forget request saves directly with <code>update_profile</code>. When the agent notices a durable fact itself, it calls <code>propose_profile</code> and writes only after you tap <b>Remember</b>.</p>
     </div>
     <div class="rule">
-      <h3>Exact line, exact section</h3>
-      <p>The card shows the literal item and its section prefix. What you see is what lands in Settings → Profile, one line at a time, dated when the fact can change.</p>
+      <h3>Exact line</h3>
+      <p>The card shows the literal line <b>Remember</b> will save, with no section pill. The saved box names the section as “Section: line” in white. One line at a time, dated when the fact can change.</p>
     </div>
     <div class="rule">
       <h3>Quiet on junk</h3>
-      <p>Prompt and tool rules drop one-off plans, prices and entertainment before a card exists. At most 2 offers per turn. <b>Not now</b> leaves no trace.</p>
+      <p>Prompt and tool rules drop plans, purchases, gifts, trips, prices, current games, shows and books before a card exists. At most 2 offers per turn. <b>Not now</b> shows nothing.</p>
     </div>
   </div>
 
   <div class="foot">
-    <div><b>Unchanged:</b> /profile undo, Settings → History and Restore, the 5-save ceiling’s replacement (2 offers per turn), and the mono control line grammar after a real save.</div>
-    <div><b>Source:</b> origin/main · src/pages/code/structured.jsx (C palette, PermCard shell, ResolvedNote, control and note lines) · pane.jsx (mode row, suggested chip, composer) · room.jsx (tab strip, mobile bar). Only the offer card and its pinned slot are new.</div>
+    <div><b>Unchanged:</b> /profile undo, Settings → History and Restore, the mono control line grammar after a direct save, and a per-turn cap of 2 direct adds, 5 total edits, and 2 proposals.</div>
+    <div><b>Source:</b> origin/main · src/pages/code/structured.jsx (C palette, offer card, profile-saved box, ResolvedNote) · bridge/profile-offers.mjs (stored proposal, Remember writes once, Not now discards) · pane.jsx (mode row, suggested chip, composer) · room.jsx (tab strip, mobile bar).</div>
   </div>
 
 </div>
