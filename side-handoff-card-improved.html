@@ -268,24 +268,24 @@
     <span>side handoff · improved</span>
   </div>
 
-  <article class="handoff" aria-label="Side handoff from Claude plan usage live read">
+  <article class="handoff" aria-label="Side handoff from Why CI cache misses">
     <header class="handoff__head">
-      <button type="button" class="handoff__head-btn" aria-label="Open side lane: Claude plan usage live read">
+      <button type="button" class="handoff__head-btn" aria-label="Open side lane: Why CI cache misses">
         <span class="handoff__mark">Handoff from the side lane</span>
-        <span class="handoff__lane">Claude plan usage live read</span>
+        <span class="handoff__lane">Why CI cache misses</span>
       </button>
     </header>
 
     <div class="handoff__body">
       <div class="row">
         <div class="label">Task</div>
-        <div class="row__main task-text">is there really no way to live read claude plan usage? Dig deeper</div>
+        <div class="row__main task-text">Why does the build cache miss on CI?</div>
       </div>
 
       <div class="row">
         <div class="label">Conclusion</div>
         <div class="row__main">
-          <p class="conclusion">Yes. Claude plan usage can be read live. “Snapshot from the latest turn only” is not a platform limit.</p>
+          <p class="conclusion">The cache misses because the lockfile hash is computed before the patch step.</p>
         </div>
       </div>
 
@@ -293,9 +293,9 @@
         <div class="label">Evidence</div>
         <div class="row__main">
           <ol class="evidence">
-            <li><span><code>get_usage</code> on a live Claude Query through the Agent SDK (experimental) returns <code>rate_limits</code> for 5h and weekly windows. No token handling.</span></li>
-            <li><span><code>GET /api/oauth/usage</code> already lives in <code>bridge/plan-meters.mjs</code> and is wired to <code>/usage</code> and <code>/credits</code>.</span></li>
-            <li><span><code>rate_limit_event</code> is the fallback snapshot when neither live read is available.</span></li>
+            <li><span><code>npm run patch</code> rewrites the lockfile after the workflow has already hashed it.</span></li>
+            <li><span><code>scripts/cache-key.mjs</code> hashes the lockfile before the patch step runs.</span></li>
+            <li><span>Restoring the hash step removed the cache miss in a dry run.</span></li>
           </ol>
         </div>
       </div>
@@ -303,7 +303,7 @@
       <div class="row">
         <div class="label">Next</div>
         <div class="row__main">
-          <p class="next">Make <code>get_usage</code> the primary read for <code>/usage</code>; keep <code>GET /api/oauth/usage</code> as the fallback.</p>
+          <p class="next">Hash the lockfile after <code>npm run patch</code>, then watch the next CI run to confirm a cache hit.</p>
         </div>
       </div>
     </div>
